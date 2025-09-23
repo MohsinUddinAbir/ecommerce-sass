@@ -27,9 +27,9 @@ const routes: Array<Route> = [
     roles: ["ADMIN", "SUPERADMIN"],
   },
   {
-    path: "/dashboard/events",
+    path: "/dashboard/plans",
     icon: <PiCards />,
-    name: "Events",
+    name: "Subscription Plans",
     roles: ["ADMIN", "SUPERADMIN"],
   },
   // {

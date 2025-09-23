@@ -15,7 +15,7 @@ function SidebarContent() {
     <div className="py-4 text-gray-500 dark:text-gray-400">
       <div className="flex justify-between">
         <Link className="ml-6 text-xl font-bold text-gray-800 dark:text-gray-200" href="/dashboard">
-          Solana Science Labs
+          Dashboard
         </Link>
       </div>
 

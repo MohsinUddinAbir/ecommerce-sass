@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import UserDropdown from "../UserDropdown";
-import { FiMenu } from "react-icons/fi";
-import { BellIcon } from "../../../../components/Icons";
+import { FiBell, FiMenu } from "react-icons/fi";
 import { useSidebarContext } from "../../Contexts/SidebarContext";
 import { useSession } from "next-auth/react";
 
@@ -58,7 +57,7 @@ function Header() {
               aria-label="Notifications"
               aria-haspopup="true"
             >
-              <BellIcon className="w-6 h-6" aria-hidden="true" />
+              <FiBell className="w-6 h-6" aria-hidden="true" />
               <span aria-hidden="true" className="absolute top-1 right-1 inline-block w-2 h-2 bg-red-600 border-2 border-white rounded-full dark:border-gray-800"></span>
             </button>
           </li>

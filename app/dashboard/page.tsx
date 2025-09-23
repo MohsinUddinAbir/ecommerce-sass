@@ -26,14 +26,14 @@ function Dashboard() {
   const [analysis, setAnalysis] = useState<TAnalysis | null>(null);
 
   const loadAnalysis = () => {
-    homeService
-      .getAnalysis()
-      .then((res) => {
-        setAnalysis(res.data);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    // homeService
+    //   .getAnalysis()
+    //   .then((res) => {
+    //     setAnalysis(res.data);
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //   });
   };
 
   useEffect(loadAnalysis, []);

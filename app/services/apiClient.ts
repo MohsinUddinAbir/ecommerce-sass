@@ -40,6 +40,4 @@ export const setupInterceptors = () => {
   );
 };
 
-setupInterceptors();
-
 export default apiClient;
