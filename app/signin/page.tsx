@@ -32,7 +32,7 @@ function SignIn() {
     signIn("credentials", {
       email: fields.email,
       password: fields.password,
-      redirectTo: "/",
+      redirectTo: "/dashboard",
     });
   };
 
