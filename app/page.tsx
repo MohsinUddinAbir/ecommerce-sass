@@ -1,6 +1,7 @@
-import { signOut, useSession } from "next-auth/react";
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { signOut, useSession } from "next-auth/react";
 import { FiBarChart, FiLogIn, FiLogOut, FiUserPlus } from "react-icons/fi";
 
 export default function Home() {
