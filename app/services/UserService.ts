@@ -1,7 +1,7 @@
 import { IPaginate } from "@/types";
 import apiClient from "./apiClient";
 import { IUser } from "@/types/PrismaTypes";
-import { UserRoles } from "~/prisma/generated";
+import { UserRole } from "../generated/prisma";
 
 type UpdateFields = {
   name: string;
@@ -9,7 +9,7 @@ type UpdateFields = {
 };
 
 type UpdateRoleFields = {
-  role: UserRoles;
+  role: UserRole;
 };
 
 type MessageResponse = { message: string };
