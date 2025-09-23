@@ -14,7 +14,7 @@ export default middleware((req: NextAuthRequest) => {
   if (["/signup", "/signin"].includes(req.nextUrl.pathname) && user) {
     return NextResponse.redirect(baseUrl);
   }
-  if (req.nextUrl.pathname.startsWith("/admin") && (!user || !["ADMIN"].includes(user.role))) {
+  if (req.nextUrl.pathname.startsWith("/dashboard") && (!user || !["SUPERADMIN"].includes(user.role))) {
     return NextResponse.redirect(baseUrl);
   }
 });
