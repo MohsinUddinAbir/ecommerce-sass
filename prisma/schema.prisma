@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  DEALER
+  SUPERADMIN
+}
+
+model User {
+  id            String        @id @default(ulid())
+  name          String
+  bio           String?
+  email         String        @unique
+  avatar        String?
+  password      String?
+  emailVerified DateTime?
+  role          UserRole      @default(USER)
+  createdAt     DateTime      @default(now())
+  subscription  Subscription?
+}
+
+enum PlanTier {
+  FREE
+  STARTER
+  BUSINESS
+  PREMIUM
+}
+
+model Plan {
+  id            String         @id @default(ulid())
+  plan          PlanTier       @default(FREE)
+  price         Int            @default(0)
+  createdAt     DateTime       @default(now())
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id         String    @id @default(ulid())
+  userId     String    @unique
+  planId     String
+  duration   Int
+  createdAt  DateTime  @default(now())
+  expireAt   DateTime?
+  lastPaidAt DateTime?
+  status     Int       @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+}
