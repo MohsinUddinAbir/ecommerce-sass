@@ -1,6 +1,6 @@
 import React from "react";
-import { FiBarChart, FiMessageSquare, FiSettings, FiUsers } from "react-icons/fi";
-import { PiCardholder, PiCards, PiGameController } from "react-icons/pi";
+import { PiCards } from "react-icons/pi";
+import { FiBarChart, FiSettings, FiUsers } from "react-icons/fi";
 
 export type Route = {
   path: string;

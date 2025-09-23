@@ -11,14 +11,14 @@ import DisplayImage from "@/app/components/Common/DisplayImage";
 import Modal from "@/app/components/Common/Modal";
 import Dropdown from "@/app/components/Common/DropdownSelect";
 import TextInput from "@/app/components/Common/TextInput";
-import { useSession } from "@/app/components/Contexts/AppSessionProvider";
 import { IUser } from "@/types/PrismaTypes";
-import { UserRoles } from "~/prisma/generated";
+import { useSession } from "next-auth/react";
+import { UserRole } from "@/app/generated/prisma";
 
 function UserPage() {
   const { push: navigate } = useRouter();
   const params = useParams();
-  const { session } = useSession();
+  const { data: session } = useSession();
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [blocking, setBlocking] = useState(false);
@@ -26,7 +26,7 @@ function UserPage() {
   const [user, setUser] = useState<IUser | null>(null);
 
   const [name, setName] = useState("");
-  const [role, setRole] = useState<UserRoles>("USER");
+  const [role, setRole] = useState<UserRole>("USER");
 
   const [dname, setDName] = useState("");
 
@@ -154,15 +154,6 @@ function UserPage() {
               <button onClick={() => setEditing(true)} className="px-3 py-1 rounded bg-blue-500 text-white mr-2 flex items-center gap-2">
                 <FiEdit /> Edit User
               </button>
-              {user.status == "BLOCKED" ? (
-                <button onClick={() => unblockUser()} className="px-3 py-1 rounded bg-orange-500 text-white mr-2 flex items-center gap-2">
-                  <FiSlash /> Unblock User
-                </button>
-              ) : (
-                <button onClick={() => setBlocking(true)} className="px-3 py-1 rounded bg-orange-500 text-white mr-2 flex items-center gap-2">
-                  <FiSlash /> Block User
-                </button>
-              )}
               {session?.user.role === "SUPERADMIN" ? (
                 <>
                   <button onClick={() => setEditingRole(true)} className="px-3 py-1 rounded bg-yellow-600 text-white mr-2 flex items-center gap-2">
@@ -186,9 +177,8 @@ function UserPage() {
                     </div>
                     <div className="mb-2">ID: {user.id}</div>
                     <div className="mb-2">Username: {user.name}</div>
-                    <div className="mb-2">Wallet: {user.wallet}</div>
+                    <div className="mb-2">Wallet: {user.email}</div>
                     <div className="mb-2">Role: {user.role}</div>
-                    <div className="mb-2">Status: {user.status == "BLOCKED" ? <span className="text-red-500">Blocked</span> : <span className="text-green-500">Active</span>}</div>
                   </div>
                 </div>
               </div>

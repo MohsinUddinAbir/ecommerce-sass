@@ -2,8 +2,8 @@ import React, { Dispatch, RefObject, SetStateAction, useEffect, useRef, useState
 import Link from "next/link";
 import { AiOutlineLogout, AiOutlineSetting } from "react-icons/ai";
 import DisplayImage from "@/app/components/Common/DisplayImage";
-import { useSession } from "@/app/components/Contexts/AppSessionProvider";
 import { IUser } from "@/types/PrismaTypes";
+import { useSession } from "next-auth/react";
 
 type PageProps = {
   className?: string;
@@ -38,14 +38,12 @@ function listenForOutsideClicks(
 }
 
 function UserDropdown({ className, user }: PageProps) {
-  const { session, signOut } = useSession();
+  const { data: session } = useSession();
   const menuRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [listening, setListening] = useState(false);
 
-  const handleLogout = () => {
-    signOut();
-  };
+  const handleLogout = () => {};
 
   useEffect(() => listenForOutsideClicks(listening, setListening, menuRef, setVisible), []);
 

@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import UserDropdown from "../UserDropdown";
 import { FiMenu } from "react-icons/fi";
 import { BellIcon } from "../../../../components/Icons";
-import { useSession } from "@/app/components/Contexts/AppSessionProvider";
 import { useSidebarContext } from "../../Contexts/SidebarContext";
+import { useSession } from "next-auth/react";
 
 function Header() {
-  const { session } = useSession();
+  const { data: session } = useSession();
   const { toggleSidebar } = useSidebarContext();
 
   const [isNotificationsMenuOpen, setIsNotificationsMenuOpen] = useState(false);

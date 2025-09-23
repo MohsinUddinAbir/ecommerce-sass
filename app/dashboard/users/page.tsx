@@ -2,25 +2,25 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { IPaginate } from "@/types";
 import userService from "@/app/services/UserService";
 import Dropdown from "@/app/components/Common/DropdownSelect";
 import TextInput from "@/app/components/Common/TextInput";
 import { FiEye, FiSearch } from "react-icons/fi";
 import DisplayImage from "@/app/components/Common/DisplayImage";
 import Pagination from "@/app/components/Common/Pagination";
-import { UserRoles } from "~/prisma/generated";
 import { IUser } from "@/types/PrismaTypes";
 import { truncateString } from "@/app/utils/helpers";
+import { UserRole } from "@/app/generated/prisma";
+import { IPaginate } from "@/types";
 
-const roleOptions = ["ALL"].concat(Object.values(UserRoles));
+const roleOptions = ["ALL"].concat(Object.values(UserRole));
 
 function UsersPage() {
   const [refresh, setRefresh] = useState(false);
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(20);
   const [keywords, setKeywords] = useState("");
-  const [roleName, setRoleName] = useState<UserRoles | "ALL">("ALL");
+  const [roleName, setRoleName] = useState<UserRole | "ALL">("ALL");
   const [{ items: users, total: totalUsers }, setUsersData] = useState<IPaginate<IUser>>({
     items: [],
     total: 1,
@@ -81,7 +81,7 @@ function UsersPage() {
                 </th>
                 <th className="px-2 py-3 text-center">Avatar</th>
                 <th className="px-2 py-3">Name</th>
-                <th className="px-2 py-3">Wallet</th>
+                <th className="px-2 py-3">Email</th>
                 <th className="px-2 py-3">Role</th>
                 <th className="px-2 py-3">Status</th>
                 <th className="px-1 py-3 max-w-20 text-center">Action</th>
@@ -97,11 +97,10 @@ function UsersPage() {
                     </div>
                   </td>
                   <td className="px-2 py-4">{user.name}</td>
-                  <td className="px-2 py-4">{truncateString(user.wallet, 30, "middle")}</td>
+                  <td className="px-2 py-4">{truncateString(user.email, 30, "middle")}</td>
                   <td className="px-2 py-4">{user.role}</td>
-                  <td className="px-2 py-4">{user.status == "BLOCKED" ? <span className="text-red-500">Blocked</span> : <span className="text-green-500">Active</span>}</td>
                   <td className="px-1 py-4 max-w-20 text-center">
-                    <Link className="inline-block px-3 py-1 rounded-sm bg-green-500 text-white" href={`/dashboard/users/${user.wallet}`}>
+                    <Link className="inline-block px-3 py-1 rounded-sm bg-green-500 text-white" href={`/dashboard/users/${user.id}`}>
                       <FiEye />
                     </Link>
                   </td>

@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import Header from "./components/Layout/Header";
 import Sidebar from "./components/Layout/Sidebar";
 import { useRouter } from "next/navigation";
-import { useSession } from "../components/Contexts/AppSessionProvider";
+import { useSession } from "next-auth/react";
 import { SidebarProvider, useSidebarContext } from "./components/Contexts/SidebarContext";
 
 type PageProps = {
@@ -12,15 +12,15 @@ type PageProps = {
 };
 
 function DashboardLayout({ children }: PageProps) {
-  const { session, loading } = useSession();
+  const { data: session, status } = useSession();
   const { push: navigate } = useRouter();
   const { isSidebarOpen } = useSidebarContext();
 
   useEffect(() => {
-    if (!session && !loading) {
+    if (!session) {
       navigate("/");
     }
-  }, [session, loading]);
+  }, [session]);
 
   return (
     <SidebarProvider>

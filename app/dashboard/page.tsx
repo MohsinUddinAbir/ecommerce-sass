@@ -3,7 +3,7 @@
 import Link from "next/link";
 import homeService from "@/app/services/HomeService";
 import React, { useEffect, useRef, useState } from "react";
-import { FiBox, FiCreditCard, FiDisc, FiUsers } from "react-icons/fi";
+import { FiBox, FiCreditCard, FiUsers } from "react-icons/fi";
 import { TAnalysis } from "@/types";
 
 const useInterval = (callback: () => void, delay: number) => {
