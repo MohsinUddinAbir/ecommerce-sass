@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.16.2",
-    "axios": "^1.12.2",
+    "axios": "^1.13.5",
     "bcryptjs": "^3.0.2",
     "framer-motion": "^12.23.19",
     "joi": "^18.0.1",
